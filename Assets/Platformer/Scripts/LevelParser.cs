@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -40,6 +41,11 @@ public class LevelParser : MonoBehaviour
     public GameObject questionBoxPrefab;
     public GameObject stonePrefab;
 
+    public Camera rayCamera;
+    public TextMeshProUGUI coinsText;
+
+    private int coins = 0;
+        
     void Start()
     {
         LoadLevel();
@@ -49,6 +55,30 @@ public class LevelParser : MonoBehaviour
     {
         if (Keyboard.current.rKey.wasPressedThisFrame)
             ReloadLevel();
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Ray screenRay = rayCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            bool screenRayHit = Physics.Raycast(screenRay, out RaycastHit onHit);
+            Debug.DrawRay(screenRay.origin, screenRay.direction, Color.rebeccaPurple);
+            if (screenRayHit)
+            {
+                string collisionName = onHit.collider.gameObject.name;
+                Debug.Log("Hit: " + collisionName);
+                if (collisionName == "Question Block(Clone)")
+                {
+                    coins++; 
+                    coinsText.text = "[]x" + coins;
+                }
+
+                if (collisionName == "Stone(Clone)" || collisionName == "Brick(Clone)" || collisionName == "Rock(Clone)")
+                {
+                    Destroy(onHit.collider.gameObject);
+                }
+                
+            }
+            
+        }
     }
 
     void LoadLevel()

@@ -432,6 +432,8 @@ MonoBehaviour:
   brickPrefab: {fileID: 2397579122678122020, guid: 7c29fabbcff7110408b3ea8a7e33fe77, type: 3}
   questionBoxPrefab: {fileID: 5680463439250991214, guid: 099fb19e945b6d04c9b27047294e10a1, type: 3}
   stonePrefab: {fileID: 4784387035974769515, guid: e30c45a15f448024ea5590512333f7ab, type: 3}
+  rayCamera: {fileID: 963194227}
+  coinsText: {fileID: 1539942223}
 --- !u!4 &610288774
 Transform:
   m_ObjectHideFlags: 0
