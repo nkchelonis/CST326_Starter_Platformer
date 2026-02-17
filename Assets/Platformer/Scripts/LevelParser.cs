@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.Mathematics.Geometry;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 /*
  * This script is responsible for reading a level layout from a text file and constructing the level
@@ -60,15 +62,15 @@ public class LevelParser : MonoBehaviour
         {
             Ray screenRay = rayCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
             bool screenRayHit = Physics.Raycast(screenRay, out RaycastHit onHit);
-            Debug.DrawRay(screenRay.origin, screenRay.direction, Color.rebeccaPurple);
+            //Debug.DrawRay(screenRay.origin, screenRay.direction, Color.rebeccaPurple);
             if (screenRayHit)
             {
                 string collisionName = onHit.collider.gameObject.name;
-                Debug.Log("Hit: " + collisionName);
+                //Debug.Log("Hit: " + collisionName);
                 if (collisionName == "Question Block(Clone)")
                 {
                     coins++; 
-                    coinsText.text = "[]x" + coins;
+                    coinsText.text = "  x" + coins;
                 }
 
                 if (collisionName == "Stone(Clone)" || collisionName == "Brick(Clone)" || collisionName == "Rock(Clone)")
@@ -78,6 +80,20 @@ public class LevelParser : MonoBehaviour
                 
             }
             
+        }
+
+        //camera scroll left and right w/ arrow keys
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            Vector3 newCameraPosition = new Vector3(rayCamera.transform.position.x+(3*Time.deltaTime), rayCamera.transform.position.y, rayCamera.transform.position.z);
+            newCameraPosition.x = Mathf.Clamp(newCameraPosition.x, 21, 208);
+            rayCamera.transform.position = newCameraPosition;
+        }
+        else if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            Vector3 newCameraPosition = new Vector3(rayCamera.transform.position.x-(3*Time.deltaTime), rayCamera.transform.position.y, rayCamera.transform.position.z);
+            newCameraPosition.x = Mathf.Clamp(newCameraPosition.x, 21, 208);
+            rayCamera.transform.position = newCameraPosition;
         }
     }
 
@@ -103,21 +119,28 @@ public class LevelParser : MonoBehaviour
                 // Instantiate a new GameObject that matches the type specified by the character
                 // Position the new GameObject at the appropriate location by using row and column
                 // Todo - Parent the new GameObject under levelRoot
+
+                Vector3 newPosition = new Vector3(columnIndex + .5f, row + .5f, 0);
                 if (currentChar == 'x')
                 {
-                     Instantiate(rockPrefab, new Vector3(columnIndex + .5f, row + .5f, 0), Quaternion.identity);
+                     Transform rockInstance = Instantiate(rockPrefab, levelRoot).transform;
+                     rockInstance.position = newPosition;
                 }
                 else if (currentChar == 'b')
                 {
-                    Instantiate(brickPrefab, new Vector3(columnIndex + .5f, row + .5f, 0), Quaternion.identity);
+                    
+                    Transform brickInstance = Instantiate(brickPrefab, levelRoot).transform;
+                    brickInstance.position = newPosition;
                 }
                 else if (currentChar == '?')
                 {
-                    Instantiate(questionBoxPrefab, new Vector3(columnIndex + .5f, row + .5f, 0), Quaternion.identity);
+                    Transform questionInstance = Instantiate(questionBoxPrefab, levelRoot).transform;
+                    questionInstance.position = newPosition;
                 }
                 else if (currentChar == 'S')
                 {
-                    Instantiate(stonePrefab, new Vector3(columnIndex + .5f, row + .5f, 0), Quaternion.identity);
+                    Transform stoneInstance = Instantiate(stonePrefab, levelRoot).transform;
+                    stoneInstance.position = newPosition;
                 }
                 
 
