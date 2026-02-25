@@ -42,11 +42,15 @@ public class LevelParser : MonoBehaviour
     public GameObject brickPrefab;
     public GameObject questionBoxPrefab;
     public GameObject stonePrefab;
+    public GameObject waterPrefab;
+    public GameObject goalPrefab;
+    public GameObject mushroomPrefab;
 
     public Camera rayCamera;
     public TextMeshProUGUI coinsText;
 
-    private int coins = 0;
+    //private int _coins = 0;
+    private float _cameraSpeed = 5f;
         
     void Start()
     {
@@ -67,11 +71,11 @@ public class LevelParser : MonoBehaviour
             {
                 string collisionName = onHit.collider.gameObject.name;
                 //Debug.Log("Hit: " + collisionName);
-                if (collisionName == "Question Block(Clone)")
+               /* if (collisionName == "Question Block(Clone)")
                 {
-                    coins++; 
-                    coinsText.text = "  x" + coins;
-                }
+                    _coins++; 
+                    coinsText.text = "  x" + _coins;
+                } */
 
                 if (collisionName == "Stone(Clone)" || collisionName == "Brick(Clone)" || collisionName == "Rock(Clone)")
                 {
@@ -85,13 +89,13 @@ public class LevelParser : MonoBehaviour
         //camera scroll left and right w/ arrow keys
         if (Keyboard.current.rightArrowKey.isPressed)
         {
-            Vector3 newCameraPosition = new Vector3(rayCamera.transform.position.x+(3*Time.deltaTime), rayCamera.transform.position.y, rayCamera.transform.position.z);
+            Vector3 newCameraPosition = new Vector3(rayCamera.transform.position.x+(_cameraSpeed*Time.deltaTime), rayCamera.transform.position.y, rayCamera.transform.position.z);
             newCameraPosition.x = Mathf.Clamp(newCameraPosition.x, 21, 208);
             rayCamera.transform.position = newCameraPosition;
         }
         else if (Keyboard.current.leftArrowKey.isPressed)
         {
-            Vector3 newCameraPosition = new Vector3(rayCamera.transform.position.x-(3*Time.deltaTime), rayCamera.transform.position.y, rayCamera.transform.position.z);
+            Vector3 newCameraPosition = new Vector3(rayCamera.transform.position.x-(_cameraSpeed*Time.deltaTime), rayCamera.transform.position.y, rayCamera.transform.position.z);
             newCameraPosition.x = Mathf.Clamp(newCameraPosition.x, 21, 208);
             rayCamera.transform.position = newCameraPosition;
         }
@@ -118,7 +122,6 @@ public class LevelParser : MonoBehaviour
 
                 // Instantiate a new GameObject that matches the type specified by the character
                 // Position the new GameObject at the appropriate location by using row and column
-                // Todo - Parent the new GameObject under levelRoot
 
                 Vector3 newPosition = new Vector3(columnIndex + .5f, row + .5f, 0);
                 if (currentChar == 'x')
@@ -137,10 +140,26 @@ public class LevelParser : MonoBehaviour
                     Transform questionInstance = Instantiate(questionBoxPrefab, levelRoot).transform;
                     questionInstance.position = newPosition;
                 }
-                else if (currentChar == 'S')
+                else if (currentChar == 's')
                 {
                     Transform stoneInstance = Instantiate(stonePrefab, levelRoot).transform;
                     stoneInstance.position = newPosition;
+                }
+                else if (currentChar == 'w')
+                {
+                    Transform waterInstance = Instantiate(waterPrefab, levelRoot).transform;
+                    waterInstance.position = newPosition;
+                }
+                else if (currentChar == 'g')
+                {
+                    Transform goalInstance = Instantiate(goalPrefab, levelRoot).transform;
+                    goalInstance.position = newPosition;
+                }
+                else if (currentChar == 'm')
+                {
+                    Transform mushroomInstance = Instantiate(mushroomPrefab, levelRoot).transform;
+                    newPosition.y -= .5f;
+                    mushroomInstance.position = newPosition;
                 }
                 
 

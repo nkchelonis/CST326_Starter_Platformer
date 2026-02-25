@@ -13,10 +13,7 @@ public class QuestionBlockController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            
-        }
+        
     }
 
     private void OnTriggerEnter(Collider other)
