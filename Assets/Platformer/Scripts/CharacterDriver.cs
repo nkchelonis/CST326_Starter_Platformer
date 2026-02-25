@@ -127,7 +127,6 @@ public class CharacterDriver : MonoBehaviour
 
         float gravity = 2f * apexHeight / (apexTime * apexTime);
         _velocity.y -= gravity * gravityModifier * Time.deltaTime;
-        _velocity.y = Mathf.Clamp(_velocity.y, -maxFallSpeed, maxFallSpeed);
         
         float deltaX = _velocity.x * Time.deltaTime;
         float deltaY = _velocity.y * Time.deltaTime;
